@@ -1,0 +1,66 @@
+media:
+  input: public/uploads
+  output: /uploads
+  extensions: [jpg, jpeg, png, webp]
+  rename: random
+  maxsize: 5MB
+
+content:
+  - name: products
+    label: Items
+    type: collection
+    path: content/products
+    format: json
+    filename: '{primary}-{hour}{minute}{second}.json'
+    view:
+      primary: name
+      fields: [name, category, price, visible]
+      sort: [name, price]
+      search: [name]
+    fields:
+      - name: name
+        label: Item name
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: select
+        required: true
+        options:
+          values: [Laptops, Desktops, Accessories, Networking]
+      - name: price
+        label: Price (Rs.)
+        type: number
+        required: true
+      - name: image
+        label: Photo
+        type: image
+      - name: description
+        label: Description
+        type: text
+      - name: inStock
+        label: In stock
+        type: boolean
+        default: true
+      - name: visible
+        label: Show on website
+        type: boolean
+        default: true
+
+  - name: site
+    label: Shop details
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: shopName
+        label: Shop name
+        type: string
+        required: true
+      - name: whatsapp
+        label: WhatsApp number (example 0771234567)
+        type: string
+        required: true
+      - name: address
+        label: Address
+        type: string

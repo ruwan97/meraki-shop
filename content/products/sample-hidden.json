@@ -1,0 +1,1 @@
+{ "name": "Sample Hidden Item", "category": "Accessories", "price": 1000, "description": "Should not appear on the website.", "inStock": true, "visible": false }
